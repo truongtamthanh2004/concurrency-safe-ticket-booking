@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ticket-booking-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ticket_admin
+      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: ticket_booking
+    ports:
+      - '5440:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ticket-network
+
+  redis:
+    image: redis:7
+    container_name: ticket-booking-redis
+    restart: always
+    ports:
+      - '6380:6379'
+    volumes:
+      - redis_data:/data
+    networks:
+      - ticket-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  ticket-network:
+    driver: bridge
